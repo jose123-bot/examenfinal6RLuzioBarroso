@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuidado Animal</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #2c3e50;
+      background: #f8f9fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Navigation */
+    nav {
+      background: #ffffff;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #27ae60;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #27ae60;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin: 0 0 1rem 0;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin: 0 0 2rem 0;
+      opacity: 0.95;
+    }
+
+    .cta-button {
+      background: #27ae60;
+      color: white;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-button:hover {
+      background: #229954;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .about-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-card h3 {
+      color: #27ae60;
+      margin-bottom: 1rem;
+    }
+
+    /* Contact Section */
+    #contactos {
+      background: white;
+      border-radius: 20px;
+      padding: 4rem 2rem;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 2rem auto 0;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.875rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #27ae60;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-button {
+      background: #667eea;
+      color: white;
+      padding: 1rem 3rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .submit-button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+    }
+
+    .submit-button:disabled {
+      background: #95a5a6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      text-align: center;
+      display: none;
+    }
+
+    /* Blog Section */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .blog-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .blog-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .blog-content {
+      padding: 1.5rem;
+    }
+
+    .blog-card h3 {
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+
+    .blog-date {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .blog-card p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .read-more {
+      color: #27ae60;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      section h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Navigation -->
+  <nav>
+   <div class="nav-container">
+    <div class="logo" id="site-title">
+     🐾 Cuidado Animal
+    </div>
+    <ul class="nav-links">
+     <li><a href="#inicio">Inicio</a></li>
+     <li><a href="#nosotros">Nosotros</a></li>
+     <li><a href="#contactos">Contactos</a></li>
+     <li><a href="#blog">Blog</a></li>
+    </ul>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="inicio" class="hero">
+   <h1 id="hero-title">Cuidado y Bienestar Animal</h1>
+   <p id="hero-subtitle">Dedicados a mejorar la vida de nuestros amigos peludos</p><a href="#contactos" class="cta-button">Contáctanos</a>
+  </section><!-- About Section -->
+  <section id="nosotros">
+   <h2 id="about-title">Sobre Nosotros</h2>
+   <p id="about-text" style="text-align: center; font-size: 1.1rem; color: #555; max-width: 800px; margin: 0 auto 2rem;">Somos un equipo apasionado dedicado al bienestar animal. Ofrecemos servicios de cuidado, asesoramiento y educación para garantizar que cada mascota reciba el amor y la atención que merece.</p>
+   <div class="about-content">
+    <div class="about-card">
+     <div class="icon">
+      🏥
+     </div>
+     <h3>Atención Veterinaria</h3>
+     <p>Servicios médicos completos para mantener a tus mascotas saludables y felices.</p>
+    </div>
+    <div class="about-card">
+     <div class="icon">
+      🎓
+     </div>
+     <h3>Educación</h3>
+     <p>Talleres y recursos para aprender sobre el cuidado responsable de animales.</p>
+    </div>
+    <div class="about-card">
+     <div class="icon">
+      ❤️
+     </div>
+     <h3>Adopción</h3>
+     <p>Ayudamos a conectar animales necesitados con familias amorosas.</p>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contactos">
+   <h2 id="contact-title">Contáctanos</h2>
+   <p id="contact-subtitle" style="text-align: center; font-size: 1.1rem; color: #555; margin-bottom: 2rem;">Estamos aquí para ayudarte con cualquier pregunta sobre el cuidado de tus mascotas</p>
+   <form class="contact-form" id="contact-form">
+    <div class="form-group"><label for="name">Nombre</label> <input type="text" id="name" name="name" required>
+    </div>
+    <div class="form-group"><label for="email">Correo Electrónico</label> <input type="email" id="email" name="email" required>
+    </div>
+    <div class="form-group"><label for="message">Mensaje</label> <textarea id="message" name="message" required></textarea>
+    </div><button type="submit" class="submit-button" id="submit-btn">Enviar Mensaje</button>
+    <div class="success-message" id="success-message">
+     ¡Gracias por tu mensaje! Te contactaremos pronto.
+    </div>
+   </form>
+  </section><!-- Blog Section -->
+  <section id="blog">
+   <h2 id="blog-title">Nuestro Blog</h2>
+   <div class="blog-grid">
+    <div class="blog-card">
+     <div class="blog-image">
+      🐕
+     </div>
+     <div class="blog-content">
+      <h3>Consejos para el Cuidado de Perros</h3>
+      <p class="blog-date">15 de Enero, 2025</p>
+      <p>Descubre las mejores prácticas para mantener a tu perro saludable, activo y feliz durante todo el año.</p><a href="#" class="read-more">Leer más →</a>
+     </div>
+    </div>
+    <div class="blog-card">
+     <div class="blog-image">
+      🐱
+     </div>
+     <div class="blog-content">
+      <h3>Nutrición Felina Esencial</h3>
+      <p class="blog-date">10 de Enero, 2025</p>
+      <p>Aprende sobre la alimentación adecuada para gatos y cómo elegir los mejores alimentos para tu mascota.</p><a href="#" class="read-more">Leer más →</a>
+     </div>
+    </div>
+    <div class="blog-card">
+     <div class="blog-image">
+      🐰
+     </div>
+     <div class="blog-content">
+      <h3>Cuidado de Mascotas Exóticas</h3>
+      <p class="blog-date">5 de Enero, 2025</p>
+      <p>Guía completa para el cuidado de conejos, hámsters y otras mascotas pequeñas en el hogar.</p><a href="#" class="read-more">Leer más →</a>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer>
+   <p>© 2025 Cuidado Animal. Todos los derechos reservados.</p>
+  </footer>
+  <script>
+    const defaultConfig = {
+      site_title: "🐾 Cuidado Animal",
+      hero_title: "Cuidado y Bienestar Animal",
+      hero_subtitle: "Dedicados a mejorar la vida de nuestros amigos peludos",
+      about_title: "Sobre Nosotros",
+      about_text: "Somos un equipo apasionado dedicado al bienestar animal. Ofrecemos servicios de cuidado, asesoramiento y educación para garantizar que cada mascota reciba el amor y la atención que merece.",
+      contact_title: "Contáctanos",
+      contact_subtitle: "Estamos aquí para ayudarte con cualquier pregunta sobre el cuidado de tus mascotas",
+      blog_title: "Nuestro Blog",
+      background_color: "#f8f9fa",
+      primary_color: "#667eea",
+      text_color: "#2c3e50",
+      accent_color: "#27ae60",
+      card_color: "#ffffff",
+      font_family: "Segoe UI",
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    async function onConfigChange(newConfig) {
+      config = newConfig;
+
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+      document.body.style.background = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+      document.getElementById('contact-subtitle').textContent = config.contact_subtitle || defaultConfig.contact_subtitle;
+      document.getElementById('blog-title').textContent = config.blog_title || defaultConfig.blog_title;
+
+      const hero = document.querySelector('.hero');
+      hero.style.background = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, #764ba2 100%)`;
+
+      const ctaButton = document.querySelector('.cta-button');
+      ctaButton.style.background = config.accent_color || defaultConfig.accent_color;
+
+      const submitButton = document.querySelector('.submit-button');
+      submitButton.style.background = config.primary_color || defaultConfig.primary_color;
+
+      const cards = document.querySelectorAll('.about-card, .blog-card, #contactos');
+      cards.forEach(card => {
+        card.style.background = config.card_color || defaultConfig.card_color;
+      });
+
+      const headings = document.querySelectorAll('h1, h2, h3');
+      headings.forEach(heading => {
+        heading.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      });
+
+      document.querySelector('.hero h1').style.fontSize = `${baseSize * 1.875}px`;
+      document.querySelector('.hero p').style.fontSize = `${baseSize * 1.25}px`;
+      document.querySelectorAll('section h2').forEach(h2 => {
+        h2.style.fontSize = `${baseSize * 1.5625}px`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => {
+                config.card_color = value;
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["site_title", config.site_title || defaultConfig.site_title],
+          ["hero_title", config.hero_title || defaultConfig.hero_title],
+          ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+          ["about_title", config.about_title || defaultConfig.about_title],
+          ["about_text", config.about_text || defaultConfig.about_text],
+          ["contact_title", config.contact_title || defaultConfig.contact_title],
+          ["contact_subtitle", config.contact_subtitle || defaultConfig.contact_subtitle],
+          ["blog_title", config.blog_title || defaultConfig.blog_title]
+        ])
+      });
+    }
+
+    // Form handling
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const successMessage = document.getElementById('success-message');
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+      
+      setTimeout(() => {
+        successMessage.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar Mensaje';
+        this.reset();
+        
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 5000);
+      }, 1000);
+    });
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99a51bbba236e7ad',t:'MTc2MjQzNzUzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
